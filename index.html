@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Ishaq (IB Afridi) | Cybersecurity &amp; Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Muhammad Ishaq (IB Afridi), a cybersecurity enthusiast and developer focused on Python security tools, web development, and modern software applications."
+    />
+    <meta name="author" content="Muhammad Ishaq" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#080B12" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IB Afridi" />
+    <meta property="og:title" content="Muhammad Ishaq (IB Afridi) | Cybersecurity &amp; Web Developer" />
+    <meta
+      property="og:description"
+      content="Python security tools, web applications and a practical interest in authorized security testing. Build. Secure. Innovate."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:alt" content="Abstract liquid-glass sphere on a midnight background" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Muhammad Ishaq (IB Afridi) | Cybersecurity &amp; Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Python security tools, web applications and a practical interest in authorized security testing."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply the saved / system theme before first paint to avoid a flash of the wrong theme. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var saved = localStorage.getItem("ib-theme");
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          root.setAttribute("data-theme", theme);
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "light" ? "#F4F6FB" : "#080B12");
+        } catch (e) {
+          root.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Muhammad Ishaq",
+        "alternateName": "IB Afridi",
+        "jobTitle": "Cybersecurity Enthusiast, Python Tool Developer and Web Developer",
+        "homeLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Peshawar", "addressCountry": "PK" } },
+        "sameAs": ["https://github.com/afridi017", "https://linkedin.com/in/ishaqafridi017"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;font-family:sans-serif">
+        Muhammad Ishaq (IB Afridi) — Cybersecurity Enthusiast, Python Tool Developer and Web Developer.
+        Please enable JavaScript to view the full portfolio. GitHub: https://github.com/afridi017
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
