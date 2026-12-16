@@ -1,121 +1,256 @@
-# Muhammad Ishaq (IB Afridi) — Developer Portfolio
+# IB Afridi — Personal Developer Portfolio
 
-A premium, responsive personal portfolio for **Muhammad Ishaq (IB Afridi)** — Cybersecurity Enthusiast, Python Tool Developer and Web Developer.
-Motto: **Build. Secure. Innovate.**
+A personal portfolio website showcasing my development work, cybersecurity projects, technical skills, education, and professional journey.
 
-The design language is *liquid glass*: frosted translucent surfaces, a procedural 3D liquid orb in the hero, a curved floating glass sidebar and an animated light/dark switch. Cybersecurity details (fine grid, terminal and network illustrations) are kept deliberately restrained.
+Built with React, TypeScript, and Tailwind CSS, the portfolio combines a modern liquid-glass interface with interactive 3D elements, responsive layouts, and smooth animations.
 
-## Tech stack
+**Live Demo:** [View Portfolio](ib-afridi.vercel.app)
 
-- React 19 + TypeScript (strict) + Vite
-- Tailwind CSS v4 with CSS-variable design tokens (separately authored light and dark themes)
-- Framer Motion for interface motion (honours `prefers-reduced-motion`)
-- Three.js + React Three Fiber for the hero orb (custom GLSL, no external models or textures)
-- Lucide React for icons
+---
 
-> `@react-three/drei` was intentionally not installed: the orb needs no helpers, and skipping it keeps the bundle smaller.
+## About This Project
 
-## Key features
+I developed this portfolio as part of my Full-Stack Web Development Internship practical work with Datheon.
 
-- **Liquid-glass design system** — `GlassPanel`, `GlassButton`, tokens in `src/index.css`.
-- **3D hero orb** — noise-displaced glass shell, glowing core, orbit ring with nodes. Reacts gently to the pointer; pauses when off-screen or when the tab is hidden; capped pixel ratio; lighter mesh on small/low-power devices; renders a single frame for reduced-motion users.
-- **Graceful fallback** — a CSS orb is shown instantly and stays if WebGL is unavailable, fails, or the device is very constrained.
-- **Curved glass sidebar** (desktop) with click/keyboard expansion, plus an accessible slide-in drawer (mobile) with focus trap and scroll lock while open.
-- **Theme toggle** — follows system preference until you choose; the choice is saved in `localStorage`; an inline script in `index.html` prevents a flash of the wrong theme.
-- **Projects with case studies** — a slide-over dialog per project, with status, features, technologies, links and the authorized-use statement for security tools.
-- **Contact form** — client-side validation, honeypot, loading/success/error states, `mailto:` fallback or optional form service, copy-email button.
-- SEO: title, description, Open Graph/Twitter tags, JSON-LD `Person`, favicon, `robots.txt`, `sitemap.xml`.
+The goal was to create a professional online presence where I could present my projects, demonstrate my frontend development skills, and make my technical work accessible to recruiters, developers, and potential collaborators.
 
-## Honesty notes
+Rather than using a standard portfolio template, I designed the interface around a futuristic liquid-glass visual style with custom interactions and a focus on usability.
 
-- Afridi Store is shown as **"Frontend Demo Available — Backend Currently Offline"**.
-- Project previews are **concept illustrations**, labelled as such — not screenshots.
-- No skill percentages, statistics, testimonials or invented experience.
-- The certificate ID is only revealed inside the OPSWAT card's "Certificate details" panel; no verification links or badges are implied.
+## Features
 
-## Project structure
+- **Modern UI/UX:** Custom liquid-glass design with translucent surfaces, gradients, and subtle visual effects.
+- **Interactive 3D Hero:** A custom WebGL-based liquid orb with lighting, movement, and pointer interaction.
+- **Responsive Design:** Layouts optimized for mobile phones, tablets, and desktop screens.
+- **Light & Dark Themes:** Animated theme switch with saved user preferences.
+- **Interactive Navigation:** Floating glass sidebar for desktop and responsive navigation for mobile.
+- **Project Showcase:** Dedicated project presentations with detailed information, technologies, and repository links.
+- **Smooth Animations:** Motion effects and section transitions using Framer Motion.
+- **Skills & Technologies:** Technical skills organized into relevant categories.
+- **Education & Certifications:** Dedicated sections highlighting my learning journey and certifications.
+- **Contact Form:** Form validation, email integration fallback, and copy-email functionality.
+- **Accessibility:** Keyboard navigation, focus states, and reduced-motion support.
 
+## Featured Projects
+
+### 1. Afridi Store
+**Multi-Vendor E-Commerce Marketplace**
+
+A marketplace project featuring separate interfaces for customers, vendors, and administrators.
+
+**Technologies:** Next.js, TypeScript, Express.js, Prisma, PostgreSQL.
+
+**Features include:**
+- Product management
+- Shopping cart and orders
+- Vendor and admin dashboards
+- Reviews and coupons
+- Chat functionality
+
+**Status:** Frontend demo available. Backend currently offline.
+
+### 2. IB Afridi Pentest Framework
+**Python-Based Security Testing Toolkit**
+
+A 13-module security testing toolkit developed for Kali Linux.
+
+**Features include:**
+- Multi-threaded port scanning
+- DNS and WHOIS lookup
+- Subdomain checks
+- HTTP security header auditing
+- Interactive menu and CLI operation
+- Optional Nmap integration
+
+[View Repository](https://github.com/afridi017/IB-AFRIDI-PENTEST-FRAMEWORK)
+
+### 3. IB Afridi Recon Suite
+**Python Reconnaissance Toolkit**
+
+A menu-driven tool for networking and reconnaissance tasks.
+
+**Features include:**
+- IP and geolocation lookup
+- Port scanning
+- DNS enumeration
+- WHOIS lookup
+- Banner grabbing
+- Subnet calculation
+- Scan logging
+
+[View Repository](https://github.com/afridi017/ib-afridi-recon-suite)
+
+### 4. Personal Portfolio
+
+An earlier portfolio project built to practice and demonstrate frontend development.
+
+**Technologies:** React, TypeScript, Vite, Tailwind CSS.
+
+**Features:** Responsive layouts, multiple visual themes, and scroll animations.
+
+---
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript |
+| Build Tool | Vite |
+| Styling | Tailwind CSS v4, CSS |
+| Animations | Framer Motion |
+| 3D Graphics | Three.js, React Three Fiber, GLSL |
+| Icons | Lucide React |
+| Deployment | Netlify, Vercel |
+
+## Getting Started
+
+To run this project locally, follow these steps.
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/afridi017/ib-afridi.git
 ```
-src/
-  components/
-    3d/            HeroVisual (loader + fallback), LiquidOrbCanvas, GLSL shaders
-    certifications/ CertificationCard
-    contact/       ContactForm, CopyEmailButton
-    education/     TimelineItem
-    effects/       Background, ScrollControls (progress + back to top)
-    layout/        Footer
-    navigation/    FloatingSidebar, MobileNavigation
-    projects/      ProjectCard, ProjectDetail, ProjectPreviews, ProjectParts
-    sections/      Hero, About, Skills, Projects, Education, Certifications, Interests, Contact
-    skills/        SkillGroup
-    ui/            GlassPanel, GlassButton, Reveal, SectionHeading, TechChip, StatusBadge, BrowserFrame, Monogram, ...
-  data/            profile, skills, projects, education (+ certifications), interests, nav
-  hooks/           useTheme, useActiveSection, useDialog, useInView, usePointerGlow
-  lib/             webgl capability checks, form validation
-  types/           shared TypeScript types
-public/            favicon, og-image, robots.txt, sitemap.xml, _headers
+
+Navigate into the project directory:
+
+```bash
+cd ib-afridi
 ```
 
-All content lives in `src/data/`, separate from layout components.
-
-## Getting started
+Install dependencies:
 
 ```bash
 npm install
-npm run dev       # start the dev server
-npm run build     # type-aware production build into dist/
-npm run preview   # serve the production build locally
 ```
 
-## Environment variables (all optional)
+Start the development server:
 
-Copy `.env.example` to `.env.local`.
+```bash
+npm run dev
+```
 
-| Variable | Purpose |
-| --- | --- |
-| `VITE_CONTACT_PHONE` | Shows the phone number in the Contact section. Hidden when empty (default). |
-| `VITE_RESUME_URL` | Shows the "Download Resume" hero button. Hidden when empty (default). |
-| `VITE_FORM_ENDPOINT` | Formspree-compatible endpoint. When empty, the form opens the visitor's email app. |
+Open the local URL displayed in your terminal.
 
-`VITE_*` values are bundled into the public site — never put secrets there.
+### Production Build
 
-## Replacing assets
+```bash
+npm run build
+```
 
-- **Project screenshots** — place images in `public/projects/` (WebP recommended) and add a `screenshot` field to the project in `src/data/projects.ts`:
-  ```ts
-  screenshot: { src: "/projects/afridi-store.webp", alt: "Afridi Store storefront", width: 1600, height: 1000 }
-  ```
-  The concept illustration is replaced automatically.
-- **Afridi Store live link** — add `{ label: "Live frontend", href: "https://…", kind: "live" }` to its `links`.
-- **Social preview** — replace `public/og-image.jpg` (1200×630).
-- **Favicon** — replace `public/favicon.svg`.
-- **Portrait** — the About section uses the IB monogram. To add a real photo, swap the content of `IdentityCard` in `src/components/sections/About.tsx`.
-- **Resume** — put `resume.pdf` in `public/` and set `VITE_RESUME_URL=/resume.pdf`.
+To check TypeScript separately:
 
-## Contact configuration
+```bash
+npx tsc --noEmit
+```
 
-By default the form uses a `mailto:` handoff (nothing is claimed as sent). For real delivery, create a form at [Formspree](https://formspree.io) (or a compatible service) and set `VITE_FORM_ENDPOINT`.
+Preview the production build:
 
-## SEO and domain
+```bash
+npm run preview
+```
 
-The production domain has not been confirmed, so no canonical URL is set and `og:image` is a relative path. `public/sitemap.xml` and `public/robots.txt` reference `https://ib-afridi.netlify.app` (the existing portfolio). Once the final domain is decided:
+## Environment Configuration
 
-1. Update the host in `public/sitemap.xml` and `public/robots.txt`.
-2. Add `<link rel="canonical" href="…">` and `og:url` to `index.html`, and make `og:image` / `twitter:image` absolute URLs.
+Create a `.env.local` file in the project root if you need to configure optional features.
+
+```env
+VITE_CONTACT_PHONE=
+VITE_RESUME_URL=
+VITE_FORM_ENDPOINT=
+```
+
+| Variable | Description |
+|---|---|
+| `VITE_CONTACT_PHONE` | Optional phone number displayed in the contact section |
+| `VITE_RESUME_URL` | Resume PDF location |
+| `VITE_FORM_ENDPOINT` | Optional form submission service endpoint |
+
+These variables are optional. Never store private API keys or secrets in frontend environment variables.
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── 3d/
+│   ├── certifications/
+│   ├── contact/
+│   ├── education/
+│   ├── effects/
+│   ├── layout/
+│   ├── navigation/
+│   ├── projects/
+│   ├── sections/
+│   └── ui/
+├── data/
+├── hooks/
+├── lib/
+├── types/
+└── App.tsx
+
+public/
+├── images/
+├── favicon.svg
+├── og-image.jpg
+├── robots.txt
+├── sitemap.xml
+└── _headers
+```
+
+Portfolio content and project information are maintained separately from the UI components to make future updates easier.
 
 ## Deployment
 
-The site is a static single-page build with no client-side routing, so no redirects are required.
+The project can be deployed as a static website using either Netlify or Vercel.
 
-**Netlify** — build command `npm run build`, publish directory `dist`. `public/_headers` adds basic security headers.
+**Netlify**
+- Build command: `npm run build`
+- Publish directory: `dist`
 
-**Vercel** — import the repository; the Vite preset (`npm run build`, output `dist`) works as is.
+**Vercel**
+- Import the GitHub repository.
+- Select the Vite framework preset.
+- Use `npm run build` as the build command.
+- Set `dist` as the output directory.
 
-Set any `VITE_*` variables in the host's environment settings before building.
+Configure any required environment variables in the deployment platform before building.
 
-## Accessibility and performance notes
+## What I Learned
 
-- Semantic landmarks, skip link, visible focus states, labelled form fields, `aria-current` navigation, `role="switch"` theme control.
-- Reduced motion: floating/aurora animations stop, transform animations are removed, the 3D scene renders a single static frame.
-- 3D is created only after idle time, never blocks the hero text, and pauses while off-screen.
-- The build uses `vite-plugin-singlefile`, so `dist/index.html` is self-contained (fonts load from Google Fonts with system fallbacks).
+Working on this project gave me practical experience with:
+
+- Building component-based interfaces using React.
+- Working with TypeScript in a real project.
+- Creating responsive layouts with Tailwind CSS.
+- Implementing light and dark themes.
+- Adding animations and interactive UI elements.
+- Integrating 3D graphics into a web interface.
+- Organizing a frontend application into reusable components.
+- Preparing and deploying a production-ready website.
+
+## About Me
+
+I'm Muhammad Ishaq, also known as IB Afridi, a Cybersecurity Enthusiast, Python Tool Developer, and Web Developer based in Peshawar, Pakistan.
+
+I enjoy building software, exploring cybersecurity, and learning how modern applications work.
+
+**Build. Secure. Innovate.**
+
+## Connect With Me
+
+- **GitHub:** [@afridi017](https://github.com/afridi017)
+- **LinkedIn:** [Muhammad Ishaq](https://www.linkedin.com/in/ishaqafridi017/)
+- **Email:** [ib.afridi.cs@gmail.com](mailto:ib.afridi.cs@gmail.com)
+
+---
+
+Developed by **Muhammad Ishaq (IB Afridi)** as part of my Full-Stack Web Development Internship practical work.
+
